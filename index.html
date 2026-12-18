@@ -334,7 +334,7 @@ function showHow(n){
    <div class="row" style="margin-top:10px;gap:8px">${v&&!ph.length?`<button class="small" data-a="toggle3d">${useV?'Show 3D demo':'Show video'}</button>`:''}${ph.length?`<button class="small" data-a="toggle3d">${usePh?'Show 3D demo':'Show my photos'}</button>`:''}${EMBED?'':`<label class="small upl" id="uplL">${ic('plus',14)} ${ph.length?'Add more photos':'Add photo sequence'}<input type="file" accept="image/*" multiple id="uplIn" hidden></label>`}${ph.length?'<button class="small" data-a="delph" id="delph">Remove photos</button>':''}</div>
    <div class="mut" id="uplMsg" style="margin-top:6px">${ph.length||EMBED?'':'Pick 3 to 6 photos of the movement in order (start, middle, end). They play here as a sequence.'}</div>
    ${h?`<ol class="how">${h[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="watch"><b>Watch out:</b> ${esc(h[1])}</p>`:'<p class="mut">No written steps for this one yet.</p>'}
-   <a class="yt" href="${yt(n)}" target="_blank" rel="noopener">${ic("play",18)} Real videos on YouTube</a>
+   ${EMBED?"":`<a class="yt" href="${yt(n)}" target="_blank" rel="noopener">${ic("play",18)} Real videos on YouTube</a>`}
    <button data-a="closeh" class="ghost" style="width:100%;margin-top:10px">Close</button>`);
   if(usePh){let i=0;const go=j=>{const im=document.querySelectorAll('.seqv img'),dt=document.querySelectorAll('.seqd button');if(!im.length){clearInterval(showTimer);return}i=(j+im.length)%im.length;im.forEach((x,q)=>x.classList.toggle('on',q===i));dt.forEach((x,q)=>x.classList.toggle('on',q===i));const c=$('seqn');if(c)c.textContent=(i+1)+' / '+im.length};
     showHow.go=go;showTimer=setInterval(()=>go(i+1),matchMedia('(prefers-reduced-motion: reduce)').matches?2500:1100)}
